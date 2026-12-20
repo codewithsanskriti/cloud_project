@@ -86,9 +86,9 @@ All parameters are in `backend/config.js`:
 
 ## 7. Deploy (free tiers only)
 1. Create a MongoDB Atlas M0 cluster. Add a database user and allow your deployment provider's network access as required.
-2. Deploy `backend` as a Node web service on Render. Set environment variables from `.env.example`. Set the start command to `npm start`.
-3. Deploy `frontend` on Vercel. Set `VITE_API_URL` to your deployed backend URL (no trailing slash).
-4. Update backend `FRONTEND_URL` to your deployed frontend URL and redeploy before the deadline.
+2. Deploy `backend` on Vercel as a separate project, with the project root set to `backend`. Add `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`, `ADMIN_EMAIL` and `ROLL_NO` as environment variables. Do not set `PORT`; Vercel serves the API through `backend/api/index.js`.
+3. Deploy `frontend` on Vercel as another project, with the project root set to `frontend`. Set `VITE_API_URL` to the backend's deployed origin (no trailing slash), then redeploy the frontend.
+4. Set the backend's `FRONTEND_URL` to the deployed frontend URL and redeploy the backend.
 5. Verify `/health`, register an admin and tenant account, and test both roles.
 6. Keep the app live for seven days after the deadline. Do not redeploy after the deadline.
 
