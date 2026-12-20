@@ -79,6 +79,24 @@ async function seedHosts() {
     })));
   }
 }
+let databaseConnection;
+async function connectToDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!databaseConnection) {
+    databaseConnection = mongoose.connect(process.env.MONGODB_URI)
+      .then(seedHosts)
+      .catch(error => {
+        databaseConnection = null;
+        throw error;
+      });
+  }
+  await databaseConnection;
+}
+app.use(asyncRoute(async (req, res, next) => {
+  await connectToDatabase();
+  next();
+}));
+
 async function hostUsage(hostId) {
   const vms = await VM.find({ hostId, status: "Running" });
   return vms.reduce((a, vm) => ({ cpu: a.cpu + vm.vcpu, ram: a.ram + vm.ramGb }), { cpu: 0, ram: 0 });
@@ -276,13 +294,14 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Server error. Check backend logs." });
 });
 
-const port = process.env.PORT || 5001;
-mongoose.connect(process.env.MONGODB_URI)
-  .then(async () => {
-    await seedHosts();
-    app.listen(port, () => console.log(`NimbusLab API running on port ${port}`));
-  })
-  .catch(err => {
-    console.error("MongoDB connection failed:", err.message);
-    process.exit(1);
-  });
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 5001;
+  connectToDatabase()
+    .then(() => app.listen(port, () => console.log(`NimbusLab API running on port ${port}`)))
+    .catch(err => {
+      console.error("MongoDB connection failed:", err.message);
+      process.exit(1);
+    });
+}
