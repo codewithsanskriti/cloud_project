@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, Boxes, Cloud, Cpu, Database, Gauge, HardDrive, LogOut, Plus, RefreshCw, Server, ShieldCheck, Users, Wallet, X, Play, Square, Trash2, ArrowRightLeft, Power } from "lucide-react";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5001";
+const API = " ";
 const images = ["Ubuntu 24.04 LTS", "Ubuntu 22.04 LTS", "Debian 12", "Windows Server 2022"];
 const money = n => `₹${Number(n || 0).toFixed(2)}`;
 const shortDate = d => new Date(d).toLocaleString();

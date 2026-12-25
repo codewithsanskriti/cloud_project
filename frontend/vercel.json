@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://cloud-project-3h1w.onrender.com/api/:path*"
+    }
+  ]
+}
